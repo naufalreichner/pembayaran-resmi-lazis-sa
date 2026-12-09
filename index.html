@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saluran Pembayaran Resmi Donasi | LAZIS Sultan Agung Semarang</title>
+    <meta name="description" content="Saluran Pembayaran Resmi Donasi, Zakat, Infaq, Sedekah, Fidyah & Kemanusiaan - LAZIS Sultan Agung Semarang (SK Kemenag RI No. 614). Bebas biaya admin via QRIS & Transfer Bank Syariah.">
+
+    <!-- Google Tag Manager (GTM-K8LZLQZ4) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K8LZLQZ4');</script>
+<!-- End Google Tag Manager -->
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    // Inisialisasi Pixel LAZIS Sultan Agung
+    fbq('init', '1348134807336234');
+    
+    // Auto-detect program dari URL (?program=...)
+    var _urlParams = new URLSearchParams(window.location.search);
+    var _progParam = _urlParams.get('program') || _urlParams.get('campaign') || 'Infaq & Sedekah Subuh';
+    
+    // Trigger Otomatis Begitu Donatur Masuk ke Halaman Pembayaran
+    // fbq('track', 'PageView'); // Dikelola otomatis oleh Scalev Pixel Engine agar tidak dobel
+    // AddPaymentInfo kini dikirim saat donatur benar-benar memilih cara bayar
+    // (salin rekening, unduh QRIS, atau konfirmasi WhatsApp) - lihat trackPaymentIntent()
+    // Donate ditembak bersamaan sebagai proxy niat bayar untuk optimasi ad set (lihat trackPaymentIntent())
+    
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1348134807336234&ev=PageView&noscript=1"/></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Google Fonts (Plus Jakarta Sans & Amiri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Amiri:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+    
+    <!-- 100% SELF-CONTAINED PURE CSS (NO DEPENDENCY ON TAILWIND PLAY CDN) -->
+    <style>
+        /* ==========================================================================
+           RESET & SYSTEM ARCHITECTURE
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background-color: #f1f5f9; 
+            color: #0f172a;
+            line-height: 1.5;
+            padding: 16px 12px 120px 12px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 36px 16px 120px 16px;
+            }
+        }
+
+        /* MAIN TERMINAL CONTAINER */
+        .terminal-card {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 26px;
+            box-shadow: 0 12px 40px -8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .terminal-header {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            padding: 24px 20px 18px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: center;
+        }
+
+        .legal-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 6px #10b981;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .brand-logo {
+            height: 52px;
+            max-width: 240px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .terminal-title {
+            font-size: 19px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .terminal-subtitle {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.45;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        /* BODY */
+        .terminal-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* SECTION LABEL ROW */
+        .section-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+        }
+
+        .step-num {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #047857;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .active-program-text {
+            font-size: 11px;
+            font-weight: 700;
+            color: #047857;
+        }
+
+        /* PROGRAM PILLS CLUSTER */
+        .program-cluster {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .prog-chip {
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .prog-chip:hover {
+            border-color: #059669;
+            background: #f8fafc;
+        }
+
+        .prog-chip:active {
+            transform: scale(0.97);
+        }
+
+        .prog-chip.active {
+            background: #047857 !important;
+            color: #ffffff !important;
+            border-color: #047857 !important;
+            box-shadow: 0 4px 12px -2px rgba(4, 120, 87, 0.35);
+        }
+
+        /* NOMINAL PRESETS */
+        .nominal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .nominal-btn {
+            padding: 10px 8px;
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: inherit;
+            outline: none;
+            position: relative;
+        }
+
+        .nominal-btn:hover {
+            border-color: #10b981;
+            background: #f8fafc;
+        }
+
+        .nominal-btn:active {
+            transform: scale(0.97);
+        }
+
+        .nominal-btn.active {
+            background: #f0fdf4 !important;
+            border-color: #059669 !important;
+            box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
+        }
+
+        .nominal-val {
+            font-size: 14.5px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .nominal-btn.active .nominal-val {
+            color: #065f46;
+        }
+
+        .nominal-desc {
+            font-size: 10.5px;
+            color: #64748b;
+            margin-top: 1px;
+            font-weight: 600;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -7px;
+            right: 8px;
+            background: #f59e0b;
+            color: #ffffff;
+            font-size: 8px;
+            font-weight: 900;
+            padding: 1px 6px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* CUSTOM NOMINAL INPUT */
+        .custom-input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .currency-prefix {
+            position: absolute;
+            left: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .custom-nominal-input {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 9px 12px 9px 36px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #0f172a;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .custom-nominal-input:focus {
+            background: #ffffff;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+        }
+
+        /* TAB SWITCHER */
+        .tab-switcher {
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: #064e3b;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* QRIS PANEL */
+        .qris-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 16px;
+            border-radius: 20px;
+            max-width: 270px;
+            margin: 0 auto 12px auto;
+            text-align: center;
+        }
+
+        .qris-inner-frame {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .qris-img {
+            width: 100%;
+            max-width: 230px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        .qris-title {
+            font-size: 12.5px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .qris-nmid {
+            font-family: monospace;
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .btn-download-qris {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+            transition: background 0.2s ease;
+        }
+
+        .btn-download-qris:hover {
+            background: #1e293b;
+        }
+
+        .qris-supported {
+            font-size: 10.5px;
+            color: #64748b;
+            text-align: center;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        /* BANK TRANSFER PANEL */
+        .bank-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .bank-item {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 11px 13px;
+            background: #ffffff;
+        }
+
+        .bank-item.featured {
+            border-color: #6ee7b7;
+            background: #f0fdf4;
+        }
+
+        .bank-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+
+        .bank-brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .bank-badge-bsi {
+            background: #047857;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+
+        .bank-badge-bpd {
+            background: #d97706;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+
+        .bank-badge-bmi {
+            background: #7e22ce;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+
+        .bank-name {
+            font-size: 12px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .bank-tag {
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #047857;
+            background: #dcfce7;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .bank-code {
+            font-size: 10px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .bank-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 7px 11px;
+        }
+
+        .bank-item.featured .bank-bottom {
+            background: #ffffff;
+            border-color: #a7f3d0;
+        }
+
+        .account-num {
+            font-family: monospace;
+            font-size: 14.5px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 0.04em;
+        }
+
+        .bank-item.featured .account-num {
+            color: #064e3b;
+        }
+
+        .account-holder {
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .btn-copy-account {
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .bank-item.featured .btn-copy-account {
+            background: #047857;
+        }
+
+        .btn-copy-account:active {
+            transform: scale(0.95);
+        }
+
+        /* SUMMARY & WHATSAPP ACTION */
+        .summary-pill {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 9px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .summary-value {
+            color: #047857;
+            font-weight: 900;
+            text-align: right;
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-whatsapp-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 900;
+            padding: 13px 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px -2px rgba(4, 120, 87, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .btn-whatsapp-primary:hover {
+            background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+            box-shadow: 0 8px 24px -2px rgba(4, 120, 87, 0.55);
+        }
+
+        .btn-whatsapp-primary:active {
+            transform: scale(0.98);
+        }
+
+        .wa-service-info {
+            font-size: 10.5px;
+            color: #64748b;
+            text-align: center;
+            margin-top: 7px;
+        }
+
+        /* ACCORDION LEGALITAS */
+        .accordion-wrapper {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #334155;
+            font-family: inherit;
+        }
+
+        .accordion-arrow {
+            color: #94a3b8;
+            font-size: 11px;
+            transition: transform 0.2s ease;
+        }
+
+        .accordion-body {
+            padding: 0 14px 14px 14px;
+            background: #ffffff;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .sk-doc-frame {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            margin: 10px 0 8px 0;
+        }
+
+        .sk-doc-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .sk-watermark-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .watermark-text-red {
+            transform: rotate(-25deg);
+            font-size: 11px;
+            font-weight: 900;
+            color: rgba(220, 38, 38, 0.22);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .watermark-text-amber {
+            transform: rotate(-25deg);
+            font-size: 10.5px;
+            font-weight: 800;
+            color: rgba(180, 83, 9, 0.25);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .sk-legal-text {
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* HADITS QUOTE */
+        .hadits-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 10px 14px;
+            text-align: center;
+        }
+
+        .hadits-quote {
+            font-family: 'Amiri', serif;
+            font-size: 13.5px;
+            font-style: italic;
+            color: #78350f;
+            line-height: 1.5;
+        }
+
+        .hadits-source {
+            font-size: 10px;
+            font-weight: 700;
+            color: #92400e;
+            margin-top: 3px;
+        }
+
+        /* FOOTER */
+        .terminal-footer {
+            background: #f8fafc;
+            border-top: 1px solid #f1f5f9;
+            padding: 14px 20px;
+            text-align: center;
+            font-size: 10.5px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* TOAST NOTIFIKASI SALIN */
+        .toast-copy {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 10px 22px;
+            border-radius: 9999px;
+            box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 99999;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast-copy.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==========================================================================
+           STICKY FLOATING WHATSAPP BUTTON (POJOK KANAN BAWAH DENGAN TEKS DI ATAS)
+           ========================================================================== */
+        .sticky-wa-container {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 18px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-end !important;
+            gap: 7px !important;
+            z-index: 9999 !important;
+            text-decoration: none !important;
+            pointer-events: auto !important;
+        }
+
+        @media (min-width: 768px) {
+            .sticky-wa-container {
+                bottom: 28px !important;
+                right: 28px !important;
+                gap: 8px !important;
+            }
+        }
+
+        .sticky-wa-bubble {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border: 1.5px solid rgba(16, 185, 129, 0.45) !important;
+            border-bottom: 2.5px solid #10b981 !important;
+            padding: 6px 14px !important;
+            border-radius: 999px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 0 0 16px rgba(16, 185, 129, 0.2) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            pointer-events: none !important;
+            position: relative !important;
+            transition: transform 0.25s ease, opacity 0.25s ease !important;
+        }
+
+        .sticky-wa-bubble::after {
+            content: '' !important;
+            position: absolute !important;
+            bottom: -5px !important;
+            right: 21px !important;
+            width: 0 !important;
+            height: 0 !important;
+            border-left: 5px solid transparent !important;
+            border-right: 5px solid transparent !important;
+            border-top: 5px solid rgba(15, 23, 42, 0.95) !important;
+        }
+
+        .sticky-wa-text {
+            font-size: 11.5px !important;
+            font-weight: 800 !important;
+            color: #ffffff !important;
+            white-space: nowrap !important;
+            letter-spacing: -0.01em !important;
+            transition: opacity 0.25s ease, transform 0.25s ease !important;
+            display: inline-block !important;
+        }
+
+        .sticky-wa-text.text-fade-out {
+            opacity: 0 !important;
+            transform: translateY(-4px) !important;
+        }
+
+        .sticky-wa-text.text-fade-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .sticky-wa-circle {
+            width: 52px !important;
+            height: 52px !important;
+            border-radius: 50% !important;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-shadow: 0 8px 24px rgba(18, 140, 126, 0.35), 0 0 18px rgba(37, 211, 102, 0.35) !important;
+            border: 2.5px solid rgba(255, 255, 255, 0.95) !important;
+            position: relative !important;
+            flex-shrink: 0 !important;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease !important;
+            animation: waPulseGlow 3s infinite ease-in-out !important;
+        }
+
+        @media (min-width: 768px) {
+            .sticky-wa-circle {
+                width: 56px !important;
+                height: 56px !important;
+            }
+        }
+
+        .sticky-wa-container:hover .sticky-wa-circle {
+            transform: scale(1.08) !important;
+            box-shadow: 0 12px 30px rgba(18, 140, 126, 0.45), 0 0 24px rgba(37, 211, 102, 0.75) !important;
+        }
+
+        .sticky-wa-icon {
+            width: 28px !important;
+            height: 28px !important;
+            fill: #FFFFFF !important;
+            display: block !important;
+        }
+
+        .sticky-wa-online-dot {
+            position: absolute !important;
+            top: 2px !important;
+            right: 2px !important;
+            width: 12px !important;
+            height: 12px !important;
+            background: #22c55e !important;
+            border: 2.5px solid #ffffff !important;
+            border-radius: 50% !important;
+            box-shadow: 0 0 8px #22c55e !important;
+        }
+
+        @keyframes waPulseGlow {
+            0%, 100% {
+                box-shadow: 0 8px 24px rgba(18, 140, 126, 0.25), 0 0 14px rgba(37, 211, 102, 0.35);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 12px 28px rgba(18, 140, 126, 0.35), 0 0 22px rgba(37, 211, 102, 0.65);
+                transform: scale(1.035);
+            }
+        }
+    
+        /* RINGKASAN PROGRAM DARI LP */
+        .prefill-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #F0FDF4; border: 1.5px solid #BBF7D0; }
+        .prefill-summary[hidden] { display: none; }
+        .prefill-title { font-weight: 800; font-size: 15px; color: #064E3B; }
+        .prefill-meta { font-size: 13.5px; color: #374151; margin-top: 2px; }
+        .prefill-edit { min-height: 44px; min-width: 64px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #0D5C3A; background: #FFFFFF; color: #0D5C3A; font-weight: 700; font-family: inherit; cursor: pointer; }
+        .program-cluster[hidden] { display: none; }
+
+        /* MOTION: ARAHAN LANGKAH TERAKHIR */
+        .next-step-nudge { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #064E3B; font-size: 13.5px; line-height: 1.5; opacity: 0; transform: translateY(6px); transition: opacity 250ms cubic-bezier(0.2,0,0,1), transform 250ms cubic-bezier(0.2,0,0,1); }
+        .next-step-nudge.show { opacity: 1; transform: none; }
+        .attention { animation: waAttention 700ms cubic-bezier(0.2,0,0,1) 1; }
+        @keyframes waAttention { 0% { transform: scale(1); } 40% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(16,185,129,0.25); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+        @media (prefers-reduced-motion: reduce) { .next-step-nudge { transition: none; } .attention { animation: none; } }
+</style>
+
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K8LZLQZ4"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+
+    <!-- MAIN TERMINAL WRAPPER -->
+    <div class="terminal-card">
+
+        <!-- HEADER: BRAND & VERIFICATION -->
+        <div class="terminal-header">
+            <!-- Top Legality Micro-Badge -->
+            <div class="legal-pill">
+                <span class="pulse-dot"></span>
+                <span>🏛️ LAZ Provinsi Jawa Tengah 📜 SK Kemenag RI No. 614</span>
+            </div>
+
+            <!-- Official LAZIS Sultan Agung Logo -->
+            <div class="logo-wrapper">
+                <img src="https://cdn.scalev.com/uploads/1793609823/flZQ7AqGtye8y3dQfnjYWw/1793609822700-lazis-SA.webp" 
+                     alt="Logo Resmi LAZIS Sultan Agung Semarang" 
+                     class="brand-logo">
+            </div>
+
+            <h1 class="terminal-title">
+                Terminal Donasi & Pembayaran
+            </h1>
+            <p class="terminal-subtitle">
+                LAZ Resmi Yayasan Badan Wakaf Sultan Agung & UNISSULA Semarang. Bebas biaya admin & amanah syar'i.
+            </p>
+        </div>
+
+        <div class="terminal-body">
+
+            <!-- STEP 1: PILIH PROGRAM KEBAIKAN -->
+            <div>
+                <div class="section-label-row">
+                    <label class="section-label">
+                        <span class="step-num">1</span>
+                        <span>Program Donasi</span>
+                    </label>
+                    <span class="active-program-text" id="activeProgLabel">Infaq & Sedekah Subuh</span>
+                </div>
+
+                <!-- RINGKASAN BILA DATANG DARI LP (program + nominal sudah dipilih) -->
+                <div id="prefillSummary" class="prefill-summary" hidden>
+                    <div>
+                        <div class="prefill-title" id="prefillTitle">Fidyah Puasa</div>
+                        <div class="prefill-meta" id="prefillMeta"></div>
+                    </div>
+                    </div>
+
+                <!-- PROGRAM PILLS CLUSTER -->
+                <div class="program-cluster" id="programList">
+                    <button type="button" onclick="selectProgram('Pulih Bersama Indonesia', this)" class="prog-chip">
+                        🇮🇩 Pulih Bersama Indonesia
+                    </button>
+                    <button type="button" onclick="selectProgram('Tanggap Darurat Karhutla', this)" class="prog-chip">
+                        🔥 Tanggap Darurat Karhutla
+                    </button>
+                    <button type="button" onclick="selectProgram('Infaq & Sedekah Subuh', this)" class="prog-chip active">
+                        🌿 Infaq & Sedekah Subuh
+                    </button>
+                    <button type="button" onclick="selectProgram('Zakat Maal & Penghasilan', this)" class="prog-chip">
+                        🌾 Zakat Maal & Profesi
+                    </button>
+                    <button type="button" onclick="selectProgram('Tunaikan Fidyah Puasa', this)" class="prog-chip">
+                        🍞 Fidyah Puasa
+                    </button>
+                    <button type="button" onclick="selectProgram('Khitan Ceria Anak Dhuafa', this)" class="prog-chip">
+                        👦 Khitan Ceria Dhuafa
+                    </button>
+                    <button type="button" onclick="selectProgram('Wakaf & Dakwah Sosial', this)" class="prog-chip">
+                        🕌 Wakaf & Dakwah
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: NOMINAL DONASI -->
+            <div>
+                <div class="section-label-row">
+                    <label class="section-label">
+                        <span class="step-num">2</span>
+                        <span>Nominal Donasi</span>
+                    </label>
+                    
+                </div>
+
+                <!-- 4 PRESET NOMINAL -->
+                <div class="nominal-grid">
+                    <button type="button" onclick="selectNominal(25000, 'Sedekah Berkah', this)" class="nominal-btn">
+                        <div class="nominal-val">Rp 25.000</div>
+                        <div class="nominal-desc">Sedekah Berkah</div>
+                    </button>
+
+                    <button type="button" onclick="selectNominal(50000, 'Paket Kebaikan', this)" class="nominal-btn active">
+                        <span class="popular-badge">Populer ⭐</span>
+                        <div class="nominal-val">Rp 50.000</div>
+                        <div class="nominal-desc">Paket Kebaikan</div>
+                    </button>
+
+                    <button type="button" onclick="selectNominal(100000, 'Paket Peduli', this)" class="nominal-btn">
+                        <div class="nominal-val">Rp 100.000</div>
+                        <div class="nominal-desc">Paket Peduli</div>
+                    </button>
+
+                    <button type="button" onclick="selectNominal(250000, 'Manfaat Utama', this)" class="nominal-btn">
+                        <div class="nominal-val">Rp 250.000</div>
+                        <div class="nominal-desc">Manfaat Utama</div>
+                    </button>
+                </div>
+
+                <!-- INPUT NOMINAL KUSTOM -->
+                <div class="custom-input-box">
+                    <span class="currency-prefix">Rp</span>
+                    <input type="text" 
+                           id="customNominalInput" 
+                           inputmode="numeric" 
+                           placeholder="Atau ketik nominal lainnya (min. 10.000)" 
+                           oninput="handleCustomNominalInput(this)" 
+                           class="custom-nominal-input">
+                </div>
+            </div>
+
+            <!-- STEP 3: METODE PEMBAYARAN -->
+            <div>
+                <div class="section-label-row">
+                    <label class="section-label">
+                        <span class="step-num">3</span>
+                        <span>Metode Pembayaran</span>
+                    </label>
+                    
+                </div>
+
+                <!-- TAB SWITCHER -->
+                <div class="tab-switcher">
+                    <button type="button" id="tabQris" onclick="switchTab('qris')" class="tab-btn active">
+                        <span>⚡</span>
+                        <span>QRIS Bebas Biaya</span>
+                    </button>
+                    <button type="button" id="tabBank" onclick="switchTab('bank')" class="tab-btn">
+                        <span>🏦</span>
+                        <span>Transfer Bank Syariah</span>
+                    </button>
+                </div>
+
+                <!-- VIEW 1: QRIS RESMI -->
+                <div id="panelQris">
+                    <div class="qris-box">
+                        <div class="qris-inner-frame">
+                            <img src="https://cdn.scalev.com/uploads/1793591039/SseqJL8JjcdEChhNdd5ADA/1793591038125-86c85b80-7d37-44e8-9b17-2162b48430f0.webp" 
+                                 alt="QRIS Resmi LAZIS Sultan Agung Semarang - NMID ID1022194414077" 
+                                 loading="lazy" 
+                                 class="qris-img">
+                        </div>
+                        <div>
+                            <div class="qris-title">A.N. LAZIS SULTAN AGUNG</div>
+                            <div class="qris-nmid">NMID: ID1022194414077</div>
+                        </div>
+                    </div>
+
+                    <!-- TOMBOL UNDUH QRIS -->
+                    <a href="https://cdn.scalev.com/uploads/1793591039/SseqJL8JjcdEChhNdd5ADA/1793591038125-86c85b80-7d37-44e8-9b17-2162b48430f0.webp" 
+                       download="QRIS-LAZIS-Sultan-Agung.webp" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       onclick="trackPaymentIntent('Unduh QRIS'); showNextStep();"
+                       class="btn-download-qris">
+                        <span>📥</span>
+                        <span>Unduh / Simpan Gambar QRIS</span>
+                    </a>
+
+                    <div class="qris-supported">
+                        Dapat di-scan via BCA, Mandiri, BRI, BNI, BSI, GoPay, OVO, Dana, ShopeePay.
+                    </div>
+                </div>
+
+                <!-- VIEW 2: TRANSFER BANK SYARIAH -->
+                <div id="panelBank" class="bank-list" style="display: none;">
+                    <!-- BSI -->
+                    <div class="bank-item featured">
+                        <div class="bank-top">
+                            <div class="bank-brand">
+                                <span class="bank-badge-bsi">BSI</span>
+                                <span class="bank-name">Bank Syariah Indonesia</span>
+                            </div>
+                            <span class="bank-tag">Utama ⭐</span>
+                        </div>
+                        <div class="bank-bottom">
+                            <div>
+                                <div class="account-num">1323635990</div>
+                                <div class="account-holder">a.n. LAZIS SULTAN AGUNG</div>
+                            </div>
+                            <button type="button" onclick="copyRekening('1323635990', 'BSI', this)" class="btn-copy-account">
+                                Salin
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BANK JATENG SYARIAH -->
+                    <div class="bank-item">
+                        <div class="bank-top">
+                            <div class="bank-brand">
+                                <span class="bank-badge-bpd">BPD</span>
+                                <span class="bank-name">Bank Jateng Syariah</span>
+                            </div>
+                            <span class="bank-code">Kode: 132</span>
+                        </div>
+                        <div class="bank-bottom">
+                            <div>
+                                <div class="account-num">6033026899</div>
+                                <div class="account-holder">a.n. LAZIS SULTAN AGUNG</div>
+                            </div>
+                            <button type="button" onclick="copyRekening('6033026899', 'Bank Jateng Syariah', this)" class="btn-copy-account">
+                                Salin
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BANK MUAMALAT -->
+                    <div class="bank-item">
+                        <div class="bank-top">
+                            <div class="bank-brand">
+                                <span class="bank-badge-bmi">BMI</span>
+                                <span class="bank-name">Bank Muamalat</span>
+                            </div>
+                            <span class="bank-code">Kode: 147</span>
+                        </div>
+                        <div class="bank-bottom">
+                            <div>
+                                <div class="account-num">501033333</div>
+                                <div class="account-holder">a.n. LAZIS SULTAN AGUNG</div>
+                            </div>
+                            <button type="button" onclick="copyRekening('501033333', 'Bank Muamalat', this)" class="btn-copy-account">
+                                Salin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERINGATAN ANTI-PENIPUAN -->
+            <!-- STEP 4: KONFIRMASI WHATSAPP -->
+            <div style="padding-top: 8px; border-top: 1px solid #f1f5f9;">
+                <!-- ARAHAN LANGKAH TERAKHIR (muncul setelah salin rekening / unduh QRIS) -->
+                <div id="nextStepNudge" class="next-step-nudge" role="status" aria-live="polite" hidden>
+                    <strong>Langkah terakhir:</strong> setelah transfer, konfirmasi ke amil lewat tombol WhatsApp di bawah agar donasi tercatat dan bukti penunaian dikirim.
+                </div>
+
+                <!-- Primary WA CTA Button -->
+                <a id="waButton" 
+                   href="https://api.whatsapp.com/send?phone=6285111368053" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   onclick="trackWaConversion()"
+                   class="btn-whatsapp-primary">
+                    <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 448 512">
+                        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                    </svg>
+                    <span>Konfirmasi Donasi via WhatsApp</span>
+                </a>
+                
+            </div>
+
+            <!-- COLLAPSIBLE LEGALITAS ACCORDION -->
+            <div class="accordion-wrapper">
+                <button type="button" onclick="toggleLegalAccordion()" class="accordion-header">
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <span>🏛️</span>
+                        <span>Legalitas Resmi Lazis Provinsi Sultan Agung</span>
+                    </span>
+                    <span id="accordionArrow" class="accordion-arrow">▼</span>
+                </button>
+
+                <div id="legalContent" class="accordion-body" style="display: none;">
+                    <div class="sk-doc-frame">
+                        <img src="https://cdn.scalev.com/uploads/1793593781/lFC5QDh22sh4Y7XORLm7Qg/1793593779657-Screenshot-2026-11-02-111747.webp" 
+                             alt="SK Izin Operasional LAZIS Sultan Agung No. 614 Tahun 2026 Kemenag RI" 
+                             loading="lazy" 
+                             class="sk-doc-img">
+                        <!-- Security Watermark -->
+                        <div class="sk-watermark-overlay">
+                            <div class="watermark-text-red">
+                                DOKUMEN RESMI LAZIS SULTAN AGUNG
+                            </div>
+                            <div class="watermark-text-amber">
+                                SK KEMENAG RI NO. 614 TAHUN 2026
+                            </div>
+                        </div>
+                    </div>
+                    <p class="sk-legal-text">
+                        LAZIS Sultan Agung resmi beroperasi di bawah naungan <strong>Yayasan Badan Wakaf Sultan Agung (YBWSA)</strong> dan <strong>UNISSULA Semarang</strong>. Diaudit berkala oleh Akuntan Publik independen dan Dewan Pengawas Syariah.
+                    </p>
+                </div>
+            </div>
+
+            <!-- HADITS SPIRITUAL TOUCH -->
+            <div class="hadits-box">
+                <div id="haditsContainer" style="transition: opacity 0.35s ease, transform 0.35s ease; min-height: 52px; display: flex; flex-direction: column; justify-content: center;">
+                    <p class="hadits-quote" id="haditsQuote">
+                        "Harta tidak akan pernah berkurang karena sedekah, dan Allah tidak menambah bagi seorang hamba yang pemaaf kecuali kemuliaan."
+                    </p>
+                    <p class="hadits-source" id="haditsSource">— HR. Muslim No. 2588</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER DISCLAMER -->
+        <footer class="terminal-footer">
+            <p style="font-weight: 700; color: #64748b; margin-bottom: 2px;">© 2026 LAZIS Sultan Agung</p>
+            <p>Lembaga Amil Zakat Resmi SK Kemenag RI No. 614 Tahun 2026</p>
+        </footer>
+
+    </div>
+
+    <!-- STICKY FLOATING WHATSAPP BUTTON (POJOK KANAN BAWAH DENGAN TEKS DI ATAS) -->
+    <!-- TOAST NOTIFIKASI SALIN NOMOR REKENING -->
+    <div id="toast" class="toast-copy">
+        <span>✅</span>
+        <span id="toastMsg">Nomor Rekening Berhasil Disalin!</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ENGINE PARAMETER URL & SINKRONISASI STATE (Fidyah, Karhutla, Zakat, Infaq)
+        let currentProgram = 'Infaq & Sedekah Subuh';
+        let selectedAmount = '50.000';
+        let selectedTitle = 'Paket Kebaikan';
+        let donorCity = '';
+        let donorAtasNama = '';
+        let donorKategori = '';
+
+        function showProgramList() {
+            const list = document.getElementById('programList');
+            const box = document.getElementById('prefillSummary');
+            if (list) list.hidden = false;
+            if (box) box.hidden = true;
+        }
+
+        function applyUrlParametersAndState() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                let p = urlParams.get('program') || urlParams.get('campaign');
+                if (!p && document.referrer) {
+                    const _ref = document.referrer.toLowerCase();
+                    if (_ref.includes('fidyah')) p = 'fidyah';
+                    else if (_ref.includes('karhutla') || _ref.includes('napas')) p = 'karhutla';
+                    else if (_ref.includes('pulih') || _ref.includes('bencana')) p = 'pulih-bersama-indonesia';
+                }
+
+                const programMap = {
+                    'karhutla': 'Tanggap Darurat Karhutla',
+                    'tanggap-darurat-karhutla': 'Tanggap Darurat Karhutla',
+                    'pulih-bersama': 'Pulih Bersama Indonesia',
+                    'pulih-bersama-indonesia': 'Pulih Bersama Indonesia',
+                    'bencana': 'Pulih Bersama Indonesia',
+                    'bencana-alam': 'Pulih Bersama Indonesia',
+                    'napas-negeri': 'Tanggap Darurat Karhutla',
+                    'fidyah': 'Tunaikan Fidyah Puasa',
+                    'tunaikan-fidyah-puasa': 'Tunaikan Fidyah Puasa',
+                    'fidyah-lazis-sa': 'Tunaikan Fidyah Puasa',
+                    'zakat': 'Zakat Maal & Penghasilan',
+                    'khitan': 'Khitan Ceria Anak Dhuafa',
+                    'khitan-ceria': 'Khitan Ceria Anak Dhuafa',
+                    'wakaf': 'Wakaf & Dakwah Sosial',
+                    'sedekah': 'Infaq & Sedekah Subuh',
+                    'infaq': 'Infaq & Sedekah Subuh',
+                    'kafarat': 'Kafarat Sumpah, Nadzar & Ramadhan',
+                    'kafarat-sumpah': 'Kafarat Sumpah / Nadzar',
+                    'kafarat-nadzar': 'Kafarat Sumpah / Nadzar',
+                    'kafarat-jima-ramadhan': "Kafarat Jima' Siang Hari Ramadhan"
+                };
+
+                const matched = p ? (programMap[p.toLowerCase()] || p) : currentProgram;
+                setProgramState(matched);
+
+                // Nominal & Hari parsing
+                const isKafaratProg = (p && p.toLowerCase().includes('kafarat')) || matched.toLowerCase().includes('kafarat');
+                if (isKafaratProg) {
+                    const nomGrid = document.querySelector('.nominal-grid');
+                    if (nomGrid) nomGrid.style.display = 'none';
+                }
+                const nameParam = (urlParams.get('name') || '').trim();
+                const donorNameInput = document.getElementById('donorName') || document.querySelector('input[placeholder*="Nama"], input[name*="name"]');
+                if (nameParam && donorNameInput) {
+                    donorNameInput.value = nameParam;
+                }
+                const rawNom = urlParams.get('nominal') || urlParams.get('amount') || (isKafaratProg ? (p && p.toLowerCase().includes('jima') ? '1200000' : '200000') : '');
+                const nominalParam = parseInt(rawNom.replace(/\D/g, ''), 10);
+                const hariParam = parseInt(urlParams.get('hari') || '', 10);
+                const customInput = document.getElementById('customNominalInput');
+
+                if (nominalParam && nominalParam >= 10000 && nominalParam <= 1000000000) {
+                    selectedAmount = nominalParam.toLocaleString('id-ID');
+                    selectedTitle = hariParam ? ('Fidyah ' + hariParam + ' Hari') : (matched.includes('Fidyah') ? 'Fidyah Puasa' : 'Nominal Pilihan');
+                    
+                    // Cek apakah nominal cocok dengan salah satu preset button
+                    let matchedPreset = false;
+                    document.querySelectorAll('.nominal-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                        const onclickAttr = btn.getAttribute('onclick') || '';
+                        if (onclickAttr.includes(String(nominalParam))) {
+                            btn.classList.add('active');
+                            matchedPreset = true;
+                        }
+                    });
+
+                    // Jika bukan preset (misal 20.000, 140.000, dsb), masukkan ke custom nominal input
+                    if (!matchedPreset && customInput) {
+                        customInput.value = selectedAmount;
+                    }
+                } else if (matched.includes('Fidyah')) {
+                    // Default Fidyah jika nominal tidak dispesifikasi di URL: 7 hari (Rp 140.000)
+                    selectedAmount = '140.000';
+                    selectedTitle = 'Fidyah 7 Hari (Rp 20rb/hari)';
+                    document.querySelectorAll('.nominal-btn').forEach(btn => btn.classList.remove('active'));
+                    if (customInput) customInput.value = '140.000';
+                }
+
+                // Atas nama & kategori dari URL
+                const atasNamaParam = (urlParams.get('atasnama') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+                const kategoriMap = {
+                    lansia: 'Lansia renta',
+                    sakit: 'Sakit menahun',
+                    hamil: 'Hamil / menyusui',
+                    almarhum: 'Orang tua wafat'
+                };
+                donorAtasNama = atasNamaParam;
+                donorKategori = kategoriMap[(urlParams.get('kategori') || '').toLowerCase()] || '';
+
+                // Datang dari LP dengan program terpilih: sembunyikan pilihan program, tampilkan ringkasan
+                if (p) {
+                    const list = document.getElementById('programList');
+                    const box = document.getElementById('prefillSummary');
+                    if (list && box) {
+                        list.hidden = true;
+                        box.hidden = false;
+                        const titleEl = document.getElementById('prefillTitle');
+                        if (titleEl) titleEl.textContent = currentProgram;
+
+                        const parts = [];
+                        if (hariParam) parts.push(hariParam + ' hari');
+                        if (nominalParam && nominalParam >= 10000) {
+                            parts.push('Rp ' + nominalParam.toLocaleString('id-ID'));
+                        } else if (matched.includes('Fidyah')) {
+                            parts.push('Rp 140.000');
+                        }
+                        if (donorAtasNama) {
+                            parts.push((donorKategori === 'Orang tua wafat' ? 'a.n. alm. ' : 'a.n. ') + donorAtasNama);
+                        }
+                        if (donorKategori) {
+                            parts.push('Kategori: ' + donorKategori);
+                        }
+                        const metaEl = document.getElementById('prefillMeta');
+                        if (metaEl) metaEl.textContent = parts.join(' · ');
+                    }
+                }
+
+                updateWaUrl();
+            } catch(e) {
+                console.error('Error applying URL parameters:', e);
+            }
+        }
+
+        // Eksekusi langsung karena script berada di akhir body (elemen DOM sudah ter-render)
+        applyUrlParametersAndState();
+
+        // Cadangan jika browser masih mem-parsing dokumen
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', applyUrlParametersAndState);
+        }
+
+        // Background Auto-detection Kota Donatur (ipinfo.io)
+        try {
+            fetch('https://ipinfo.io/json')
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.city) {
+                        donorCity = data.city;
+                        updateWaUrl();
+                    }
+                })
+                .catch(() => {});
+        } catch(e) {}
+
+        // 5-MESSAGE ROTATING WA TEXT ENGINE (TEXT DI ATAS TOMBOL)
+        // 7 HADITS ROTATION ENGINE (ROTASI SETIAP 4.5 DETIK)
+        (function initHaditsRotation() {
+            const haditsList = [
+                {
+                    quote: '"Harta tidak akan pernah berkurang karena sedekah, dan Allah tidak menambah bagi seorang hamba yang pemaaf kecuali kemuliaan."',
+                    source: '— HR. Muslim No. 2588'
+                },
+                {
+                    quote: '"Bentengilah hartamu dengan zakat, obatilah orang sakitmu dengan sedekah, dan hadapilah musibah dengan doa."',
+                    source: '— HR. Abu Dawud & Al-Baihaqi'
+                },
+                {
+                    quote: '"Sedekah itu dapat memadamkan murka Allah dan menghindarkan diri dari kematian yang buruk (su\'ul khatimah)."',
+                    source: '— HR. At-Tirmidzi No. 664'
+                },
+                {
+                    quote: '"Setiap orang berada di bawah naungan sedekahnya sampai diputuskan perkara di antara semua manusia."',
+                    source: '— HR. Ahmad No. 17333 (Shahih)'
+                },
+                {
+                    quote: '"Sedekah itu memadamkan dosa sebagaimana air memadamkan kobaran api."',
+                    source: '— HR. At-Tirmidzi No. 614'
+                },
+                {
+                    quote: '"Allah senantiasa menolong seorang hamba selama hamba tersebut gemar menolong saudaranya."',
+                    source: '— HR. Muslim No. 2699'
+                },
+                {
+                    quote: '"Barangsiapa melapangkan satu kesulitan saudaranya di dunia, niscaya Allah akan melapangkan kesulitannya di hari kiamat."',
+                    source: '— HR. Muslim No. 2699'
+                }
+            ];
+
+            const quoteElem = document.getElementById('haditsQuote');
+            const sourceElem = document.getElementById('haditsSource');
+            const container = document.getElementById('haditsContainer');
+            if (!quoteElem || !sourceElem) return;
+
+            let currentIndex = 0;
+            setInterval(function() {
+                if (container) {
+                    container.style.opacity = '0';
+                    container.style.transform = 'translateY(4px)';
+                }
+
+                setTimeout(function() {
+                    currentIndex = (currentIndex + 1) % haditsList.length;
+                    quoteElem.textContent = haditsList[currentIndex].quote;
+                    sourceElem.textContent = haditsList[currentIndex].source;
+                    if (container) {
+                        container.style.opacity = '1';
+                        container.style.transform = 'translateY(0)';
+                    }
+                }, 350);
+            }, 4200);
+        })();
+
+        (function initStickyWaTextRotation() {
+            const messages = [
+                "Butuh Bantuan Donasi?",
+                "Konfirmasi Donasi Cepat",
+                "Layanan Amil Siaga",
+                "Kirim Bukti Transfer",
+                "Konsultasi Zakat & Sedekah"
+            ];
+            const textElem = document.getElementById('stickyWaText');
+            if (!textElem) return;
+
+            let currentIndex = 0;
+            setInterval(function() {
+                textElem.classList.remove('text-fade-in');
+                textElem.classList.add('text-fade-out');
+
+                setTimeout(function() {
+                    currentIndex = (currentIndex + 1) % messages.length;
+                    textElem.textContent = messages[currentIndex];
+                    textElem.classList.remove('text-fade-out');
+                    textElem.classList.add('text-fade-in');
+                }, 250);
+            }, 3200);
+        })();
+
+        function selectProgram(progName, element) {
+            setProgramState(progName);
+            document.querySelectorAll('.prog-chip').forEach(c => c.classList.remove('active'));
+            if (element) element.classList.add('active');
+            updateWaUrl();
+
+            // Track Event Selection
+            if (window.fbq) {
+                fbq('trackCustom', 'SelectDonationProgram', {
+                    program_name: progName
+                });
+            }
+        }
+
+        function setProgramState(name) {
+            currentProgram = name;
+            const badge = document.getElementById('activeProgLabel');
+            if (badge) badge.textContent = name;
+
+            // Highlight chip if exists
+            document.querySelectorAll('.prog-chip').forEach(c => {
+                const cText = c.textContent.trim().toLowerCase();
+                const nText = name.toLowerCase();
+                const onClick = (c.getAttribute('onclick') || '').toLowerCase();
+                if (onClick.includes(nText) || cText.includes(nText) || nText.includes(cText) || 
+                   (nText.includes('fidyah') && cText.includes('fidyah')) || 
+                   (nText.includes('karhutla') && cText.includes('karhutla')) || 
+                   (nText.includes('infaq') && cText.includes('infaq')) ||
+                   (nText.includes('zakat') && cText.includes('zakat')) ||
+                   (nText.includes('khitan') && cText.includes('khitan')) ||
+                   (nText.includes('wakaf') && cText.includes('wakaf'))) {
+                    c.classList.add('active');
+                } else {
+                    c.classList.remove('active');
+                }
+            });
+        }
+
+        function switchTab(mode) {
+            const tabQris = document.getElementById('tabQris');
+            const tabBank = document.getElementById('tabBank');
+            const panelQris = document.getElementById('panelQris');
+            const panelBank = document.getElementById('panelBank');
+
+            if (mode === 'qris') {
+                tabQris.classList.add('active');
+                tabBank.classList.remove('active');
+                panelQris.style.display = 'block';
+                panelBank.style.display = 'none';
+            } else {
+                tabBank.classList.add('active');
+                tabQris.classList.remove('active');
+                panelBank.style.display = 'flex';
+                panelQris.style.display = 'none';
+            }
+        }
+
+        function selectNominal(amount, title, element) {
+            document.querySelectorAll('.nominal-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            
+            // Clear custom input if preset clicked
+            const customInput = document.getElementById('customNominalInput');
+            if (customInput) customInput.value = '';
+
+            selectedAmount = amount.toLocaleString('id-ID');
+            selectedTitle = title;
+            updateWaUrl();
+
+            // Track Custom Selection
+            if (window.fbq) {
+                fbq('trackCustom', 'SelectDonationPackage', {
+                    program: currentProgram,
+                    package_name: title,
+                    value: amount,
+                    currency: 'IDR'
+                });
+            }
+        }
+
+        function handleCustomNominalInput(input) {
+            let raw = input.value.replace(/\D/g, '');
+            if (!raw) {
+                selectedAmount = '';
+                selectedTitle = '';
+                updateWaUrl();
+                return;
+            }
+
+            // Deselect preset buttons
+            document.querySelectorAll('.nominal-btn').forEach(btn => btn.classList.remove('active'));
+
+            let num = parseInt(raw, 10);
+            input.value = num.toLocaleString('id-ID');
+            selectedAmount = input.value;
+            selectedTitle = 'Nominal Sukarela';
+            updateWaUrl();
+        }
+
+        function updateWaUrl() {
+            const waBtn = document.getElementById('waButton');
+            const stickyWaBtn = document.getElementById('stickyWaBtn');
+            const summaryPill = document.getElementById('summaryPill');
+
+            let text = `Assalamu'alaikum Wr. Wb. Amil LAZIS Sultan Agung,\n\nSaya berniat menyalurkan donasi untuk:\n• Program: ${currentProgram}\n`;
+            
+            if (selectedAmount) {
+                text += `• Nominal: Rp ${selectedAmount} (${selectedTitle})\n`;
+                if (summaryPill) summaryPill.textContent = `${currentProgram} • Rp ${selectedAmount}`;
+            } else {
+                text += `• Nominal: Rp (Nominal Bebas)\n`;
+                if (summaryPill) summaryPill.textContent = `${currentProgram} • Nominal Bebas`;
+            }
+
+            if (donorKategori) {
+                text += `• Kategori: ${donorKategori}\n`;
+            }
+            if (donorAtasNama) {
+                text += `• Atas nama: ${donorKategori === 'Orang tua wafat' ? 'Almarhum/ah ' : ''}${donorAtasNama}\n`;
+            }
+
+            if (donorCity) {
+                text += `• Kota/Domisili: ${donorCity}\n`;
+            } else {
+                text += `• Nama:\n`;
+            }
+
+            text += `• Titipan Doa/Hajat:\n\n`;
+            if (/fidyah/i.test(currentProgram)) {
+                text += `Mohon dikirimkan Bukti Penunaian Fidyah setelah dana diterima.\n`;
+            }
+            text += `Mohon konfirmasi rekening / QRIS resminya. Terima kasih.`;
+            
+            const waUrl = `https://api.whatsapp.com/send?phone=6285111368053&text=${encodeURIComponent(text)}`;
+            if (waBtn) waBtn.href = waUrl;
+            if (stickyWaBtn) stickyWaBtn.href = waUrl;
+        }
+
+        function copyRekening(rek, bankName, btn) {
+            navigator.clipboard.writeText(rek).then(() => {
+                showToast(`Nomor Rekening ${bankName} Berhasil Disalin!`);
+                if (btn) {
+                    const originalText = btn.textContent;
+                    btn.textContent = '✓ Disalin';
+                    btn.style.backgroundColor = '#047857';
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.backgroundColor = '';
+                    }, 1800);
+                }
+            }).catch(() => {
+                prompt(`Salin Nomor Rekening ${bankName}:`, rek);
+            });
+
+            // Track Event
+            trackPaymentIntent('Salin Rekening ' + bankName);
+            showNextStep();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (toastMsg) toastMsg.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2400);
+        }
+
+        function toggleLegalAccordion() {
+            const content = document.getElementById('legalContent');
+            const arrow = document.getElementById('accordionArrow');
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                content.style.display = 'none';
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Nominal terpilih dalam angka (untuk parameter value Pixel)
+        function currentAmountNumber() {
+            const n = parseInt(String(selectedAmount || '').replace(/\D/g, ''), 10);
+            return n || 0;
+        }
+
+        // Sekali per kunjungan: niat bayar (bukan donasi lunas).
+        // Donate di sini = proxy niat bayar. Bila nanti ada CAPI untuk transfer terkonfirmasi, pindahkan Donate ke server.
+        let _paymentIntentSent = false;
+        // Tunjukkan langkah berikutnya sekali, lalu sorot tombol WA satu kali (tidak berulang)
+        let _nudgeShown = false;
+        function showNextStep() {
+            if (_nudgeShown) return;
+            _nudgeShown = true;
+            const nudge = document.getElementById('nextStepNudge');
+            if (nudge) { nudge.hidden = false; requestAnimationFrame(() => nudge.classList.add('show')); }
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce) return;
+            ['waButton', 'stickyWaBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('attention'); void el.offsetWidth; el.classList.add('attention');
+            });
+        }
+
+        function saneDonationValue(fallback) {
+            const rawV = currentAmountNumber();
+            return (rawV >= 10000 && rawV <= 50000000) ? rawV : (fallback || 0);
+        }
+
+        function trackPaymentIntent(label) {
+            if (_paymentIntentSent) return;
+            _paymentIntentSent = true;
+            const v = saneDonationValue(0);
+            if (window.gtag) {
+                gtag('event', 'add_payment_info', {
+                    currency: 'IDR',
+                    value: v,
+                    payment_type: label,
+                    items: [{ item_name: currentProgram }]
+                });
+            }
+            if (!window.fbq) return;
+            const payload = {
+                content_name: 'Pembayaran Donasi - ' + currentProgram,
+                content_category: 'ZISWAF & Kemanusiaan',
+                currency: 'IDR',
+                payment_method: label
+            };
+            if (v) payload.value = v;
+            fbq('track', 'AddPaymentInfo', payload);
+            // Donate dipakai sebagai proxy niat bayar (pembayaran masih manual),
+            // karena objective Engagement di Meta tidak mengizinkan AddPaymentInfo sebagai event optimasi.
+            fbq('track', 'Donate', payload, { eventID: 'donate_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8) });
+        }
+
+        let _waConversionSent = false;
+        function trackWaConversion() {
+            trackPaymentIntent('Konfirmasi WhatsApp');
+            if (_waConversionSent) return;
+            try {
+                if (window.sessionStorage && sessionStorage.getItem('lazis_wa_conv_sent')) return;
+                if (window.sessionStorage) sessionStorage.setItem('lazis_wa_conv_sent', '1');
+            } catch (e) {}
+            _waConversionSent = true;
+
+            const v = saneDonationValue(50000);
+            const txId = 'DONASI_' + Date.now();
+            if (window.gtag) {
+                gtag('event', 'generate_lead', {
+                    currency: 'IDR',
+                    value: v,
+                    lead_type: 'WhatsApp Confirmation',
+                    program: currentProgram
+                });
+                gtag('event', 'purchase', {
+                    transaction_id: txId,
+                    currency: 'IDR',
+                    value: v,
+                    items: [{ item_name: currentProgram }]
+                });
+                // Google Ads Conversion Tracking (Pembelian: AW-18577455461/wSuSCKqsu7kdEOXytZpF)
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-18577455461/wSuSCKqsu7kdEOXytZpF',
+                    'value': v,
+                    'currency': 'IDR',
+                    'transaction_id': txId
+                });
+                gtag('event', 'konfirmasi_donasi_wa', {
+                    program: currentProgram,
+                    nominal: v,
+                    transaction_id: txId
+                });
+            }
+            if (window.fbq) {
+                fbq('track', 'Lead', {
+                    content_name: 'Lead WA - ' + currentProgram
+                });
+                fbq('track', 'Contact', {
+                    content_name: 'Kontak WhatsApp Amil'
+                });
+            }
+        }
+    </script>
+<!-- Pre-fill Nominal dari Query Param (?amount= / ?nominal=) -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var amtRaw = params.get('amount') || params.get('nominal');
+    var amt = amtRaw ? parseInt(amtRaw.replace(/\D/g, ''), 10) : 0;
+    if (amt >= 10000) {
+      var input = document.getElementById('customNominalInput');
+      if (input) {
+        input.value = String(amt);
+        if (typeof handleCustomNominalInput === 'function') {
+          handleCustomNominalInput(input);
+        }
+      }
+    }
+  } catch (e) {}
+});
+</script>
+</body>
+</html>
