@@ -18,34 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-K8LZLQZ4');</script>
 <!-- End Google Tag Manager -->
     
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    
-    // Inisialisasi Pixel LAZIS Sultan Agung
-    fbq('init', '1348134807336234');
-    
-    // Auto-detect program dari URL (?program=...)
-    var _urlParams = new URLSearchParams(window.location.search);
-    var _progParam = _urlParams.get('program') || _urlParams.get('campaign') || 'Infaq & Sedekah Subuh';
-    
-    // Trigger Otomatis Begitu Donatur Masuk ke Halaman Pembayaran
-    // fbq('track', 'PageView'); // Dikelola otomatis oleh Scalev Pixel Engine agar tidak dobel
-    // AddPaymentInfo kini dikirim saat donatur benar-benar memilih cara bayar
-    // (salin rekening, unduh QRIS, atau konfirmasi WhatsApp) - lihat trackPaymentIntent()
-    // Donate ditembak bersamaan sebagai proxy niat bayar untuk optimasi ad set (lihat trackPaymentIntent())
-    
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1348134807336234&ev=PageView&noscript=1"/></noscript>
-    <!-- End Meta Pixel Code -->
+    <!-- Meta Pixel dikelola terpusat oleh Scalev Pixel Engine (fb_pixel_ids: 61428 -> 1348134807336234) agar tidak terjadi double-init -->
 
     <!-- Google Fonts (Plus Jakarta Sans & Amiri) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1515,11 +1488,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             updateWaUrl();
 
             // Track Event Selection
-            if (window.fbq) {
-                fbq('trackCustom', 'SelectDonationProgram', {
-                    program_name: progName
-                });
-            }
+            const pSlug = getProgramSlug(progName);
+            pushDataLayer({
+                event: 'select_program',
+                program: progName,
+                program_slug: pSlug
+            });
+            safeFbq('trackCustom', 'SelectDonationProgram', {
+                program_name: progName,
+                content_ids: [pSlug]
+            });
         }
 
         function setProgramState(name) {
@@ -1563,6 +1541,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 panelBank.style.display = 'flex';
                 panelQris.style.display = 'none';
             }
+            pushDataLayer({
+                event: 'select_payment_method',
+                payment_method: mode,
+                program: currentProgram,
+                program_slug: getProgramSlug(currentProgram)
+            });
         }
 
         function selectNominal(amount, title, element) {
@@ -1578,14 +1562,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             updateWaUrl();
 
             // Track Custom Selection
-            if (window.fbq) {
-                fbq('trackCustom', 'SelectDonationPackage', {
-                    program: currentProgram,
-                    package_name: title,
-                    value: amount,
-                    currency: 'IDR'
-                });
-            }
+            const pSlug = getProgramSlug(currentProgram);
+            pushDataLayer({
+                event: 'select_item',
+                currency: 'IDR',
+                value: amount,
+                items: [{ item_id: pSlug, item_name: currentProgram, item_variant: title, price: amount, quantity: 1 }]
+            });
+            safeFbq('trackCustom', 'SelectDonationPackage', {
+                program: currentProgram,
+                content_ids: [pSlug],
+                package_name: title,
+                value: amount,
+                currency: 'IDR'
+            });
         }
 
         function handleCustomNominalInput(input) {
@@ -1635,7 +1625,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 text += `• Nama:\n`;
             }
 
-            text += `• Titipan Doa/Hajat:\n\n`;
+            text += `• Titipan Doa/Hajat:\n`;
+            text += `• Kode Ref: ${getPayRef()}\n\n`;
             if (/fidyah/i.test(currentProgram)) {
                 text += `Mohon dikirimkan Bukti Penunaian Fidyah setelah dana diterima.\n`;
             }
@@ -1739,6 +1730,84 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
         const _attrContext = getPersistedAttribution();
 
+        function getProgramSlug(name) {
+            const s = String(name || '').toLowerCase();
+            if (s.includes('jima')) return 'kafarat-jima-ramadhan';
+            if (s.includes('kafarat')) return 'kafarat-sumpah';
+            if (s.includes('fidyah')) return 'fidyah';
+            if (s.includes('zakat')) return 'zakat-maal';
+            if (s.includes('karhutla') || s.includes('bencana')) return 'kemanusiaan';
+            if (s.includes('khitan')) return 'khitan-ceria';
+            if (s.includes('wakaf')) return 'wakaf';
+            return 'infaq-sedekah';
+        }
+
+        function getPayRef() {
+            try {
+                let ref = sessionStorage.getItem('lazis_pay_ref');
+                if (!ref) {
+                    const prefix = getProgramSlug(currentProgram).slice(0, 3).toUpperCase();
+                    ref = prefix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+                    sessionStorage.setItem('lazis_pay_ref', ref);
+                }
+                return ref;
+            } catch (e) {
+                return 'PAY-' + String(Date.now()).slice(-4);
+            }
+        }
+
+        function pushDataLayer(obj) {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push(obj);
+        }
+
+        function safeFbq(method, eventName, params, opts) {
+            if (typeof window.fbq === 'function') {
+                if (opts) window.fbq(method, eventName, params, opts);
+                else window.fbq(method, eventName, params);
+                return;
+            }
+            setTimeout(function() {
+                if (typeof window.fbq === 'function') {
+                    if (opts) window.fbq(method, eventName, params, opts);
+                    else window.fbq(method, eventName, params);
+                }
+            }, 650);
+        }
+
+        let _terminalEntryTracked = false;
+        function trackTerminalEntry() {
+            if (_terminalEntryTracked) return;
+            _terminalEntryTracked = true;
+            const v = saneDonationValue(0);
+            const pSlug = getProgramSlug(currentProgram);
+            const eventId = 'vc_' + pSlug + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+
+            pushDataLayer({
+                event: 'view_item',
+                event_id: eventId,
+                currency: 'IDR',
+                value: v,
+                program: currentProgram,
+                program_slug: pSlug,
+                pay_ref: getPayRef(),
+                gclid: _attrContext.gclid || '',
+                wbraid: _attrContext.wbraid || '',
+                gbraid: _attrContext.gbraid || '',
+                items: [{ item_id: pSlug, item_name: currentProgram, item_category: 'ZISWAF & Kemanusiaan', price: v, quantity: 1 }]
+            });
+
+            const fbPayload = {
+                content_name: 'Terminal Pembayaran - ' + currentProgram,
+                content_category: 'ZISWAF & Kemanusiaan',
+                content_ids: [pSlug],
+                content_type: 'product',
+                currency: 'IDR'
+            };
+            if (v) fbPayload.value = v;
+            safeFbq('track', 'ViewContent', fbPayload, { eventID: eventId });
+        }
+
         const _intentSentMap = {};
         function trackPaymentIntent(label) {
             const intentKey = String(label || 'default').toLowerCase().replace(/[^a-z0-9]+/g, '_');
@@ -1746,39 +1815,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             _intentSentMap[intentKey] = true;
 
             const v = saneDonationValue(0);
+            const pSlug = getProgramSlug(currentProgram);
             const eventId = 'pay_' + intentKey + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
+            pushDataLayer({
                 event: 'add_payment_info',
                 event_id: eventId,
                 currency: 'IDR',
                 value: v,
                 payment_type: label,
                 program: currentProgram,
+                program_slug: pSlug,
+                pay_ref: getPayRef(),
                 gclid: _attrContext.gclid || '',
                 wbraid: _attrContext.wbraid || '',
-                gbraid: _attrContext.gbraid || ''
+                gbraid: _attrContext.gbraid || '',
+                items: [{ item_id: pSlug, item_name: currentProgram, item_category: 'ZISWAF & Kemanusiaan', price: v, quantity: 1 }]
             });
-            if (window.gtag) {
-                gtag('event', 'add_payment_info', {
-                    currency: 'IDR',
-                    value: v,
-                    payment_type: label,
-                    items: [{ item_name: currentProgram }]
-                });
-            }
-            if (!window.fbq) return;
             const payload = {
                 content_name: 'Pembayaran Donasi - ' + currentProgram,
                 content_category: 'ZISWAF & Kemanusiaan',
+                content_ids: [pSlug],
+                content_type: 'product',
                 currency: 'IDR',
                 payment_method: label
             };
             if (v) payload.value = v;
-            fbq('track', 'AddPaymentInfo', payload, { eventID: eventId });
+            safeFbq('track', 'AddPaymentInfo', payload, { eventID: eventId });
             // Donate dipakai sebagai proxy niat bayar (pembayaran masih manual),
-            // karena objective Engagement di Meta tidak mengizinkan AddPaymentInfo sebagai event optimasi.
-            fbq('track', 'Donate', payload, { eventID: 'donate_' + eventId });
+            // saat CAPI mutasi sah aktif, event Purchase ditembak dari server.
+            safeFbq('track', 'Donate', payload, { eventID: 'donate_' + eventId });
         }
 
         let _waConversionSent = false;
@@ -1792,10 +1857,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             _waConversionSent = true;
 
             const v = saneDonationValue(50000);
+            const pSlug = getProgramSlug(currentProgram);
             const txId = 'WA_LEAD_' + Date.now();
             const leadEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
+            pushDataLayer({
                 event: 'generate_lead',
                 event_id: leadEventId,
                 transaction_id: txId,
@@ -1803,37 +1868,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 value: v,
                 lead_type: 'WhatsApp Confirmation',
                 program: currentProgram,
+                program_slug: pSlug,
+                pay_ref: getPayRef(),
                 gclid: _attrContext.gclid || '',
                 wbraid: _attrContext.wbraid || '',
                 gbraid: _attrContext.gbraid || ''
             });
-            if (window.gtag) {
-                gtag('event', 'generate_lead', {
-                    currency: 'IDR',
-                    value: v,
-                    lead_type: 'WhatsApp Confirmation',
-                    program: currentProgram
-                });
-                gtag('event', 'konfirmasi_donasi_wa', {
-                    program: currentProgram,
-                    nominal: v,
-                    transaction_id: txId
-                });
-            }
-            if (window.fbq) {
-                fbq('track', 'Lead', {
-                    content_name: 'Lead WA - ' + currentProgram,
-                    content_category: 'ZISWAF & Kemanusiaan',
-                    currency: 'IDR',
-                    value: v
-                }, { eventID: leadEventId });
-                fbq('track', 'Contact', {
-                    content_name: 'Kontak WhatsApp Amil',
-                    content_category: 'ZISWAF & Kemanusiaan',
-                    currency: 'IDR',
-                    value: v
-                }, { eventID: 'contact_' + leadEventId });
-            }
+            safeFbq('track', 'Lead', {
+                content_name: 'Lead WA - ' + currentProgram,
+                content_category: 'ZISWAF & Kemanusiaan',
+                content_ids: [pSlug],
+                currency: 'IDR',
+                value: v
+            }, { eventID: leadEventId });
+            safeFbq('track', 'Contact', {
+                content_name: 'Kontak WhatsApp Amil',
+                content_category: 'ZISWAF & Kemanusiaan',
+                content_ids: [pSlug],
+                currency: 'IDR',
+                value: v
+            }, { eventID: 'contact_' + leadEventId });
         }
     </script>
 <!-- Pre-fill Nominal dari Query Param (?amount= / ?nominal=) -->
@@ -1851,6 +1905,9 @@ document.addEventListener('DOMContentLoaded', function() {
           handleCustomNominalInput(input);
         }
       }
+    }
+    if (typeof trackTerminalEntry === 'function') {
+      trackTerminalEntry();
     }
   } catch (e) {}
 });
