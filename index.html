@@ -1719,10 +1719,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             return (rawV >= 10000 && rawV <= 50000000) ? rawV : (fallback || 0);
         }
 
+        const _TRACK_KEYS = ['gclid', 'wbraid', 'gbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+        function getPersistedAttribution() {
+            const out = {};
+            try {
+                const saved = sessionStorage.getItem('lazis_tracking_params');
+                if (saved) Object.assign(out, JSON.parse(saved) || {});
+            } catch (e) {}
+            try {
+                const usp = new URLSearchParams(window.location.search);
+                let changed = false;
+                _TRACK_KEYS.forEach(k => {
+                    const v = usp.get(k);
+                    if (v) { out[k] = v; changed = true; }
+                });
+                if (changed) sessionStorage.setItem('lazis_tracking_params', JSON.stringify(out));
+            } catch (e) {}
+            return out;
+        }
+        const _attrContext = getPersistedAttribution();
+
+        const _intentSentMap = {};
         function trackPaymentIntent(label) {
-            if (_paymentIntentSent) return;
-            _paymentIntentSent = true;
+            const intentKey = String(label || 'default').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            if (_intentSentMap[intentKey]) return;
+            _intentSentMap[intentKey] = true;
+
             const v = saneDonationValue(0);
+            const eventId = 'pay_' + intentKey + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                event: 'add_payment_info',
+                event_id: eventId,
+                currency: 'IDR',
+                value: v,
+                payment_type: label,
+                program: currentProgram,
+                gclid: _attrContext.gclid || '',
+                wbraid: _attrContext.wbraid || '',
+                gbraid: _attrContext.gbraid || ''
+            });
             if (window.gtag) {
                 gtag('event', 'add_payment_info', {
                     currency: 'IDR',
@@ -1739,10 +1775,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 payment_method: label
             };
             if (v) payload.value = v;
-            fbq('track', 'AddPaymentInfo', payload);
+            fbq('track', 'AddPaymentInfo', payload, { eventID: eventId });
             // Donate dipakai sebagai proxy niat bayar (pembayaran masih manual),
             // karena objective Engagement di Meta tidak mengizinkan AddPaymentInfo sebagai event optimasi.
-            fbq('track', 'Donate', payload, { eventID: 'donate_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8) });
+            fbq('track', 'Donate', payload, { eventID: 'donate_' + eventId });
         }
 
         let _waConversionSent = false;
@@ -1756,26 +1792,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             _waConversionSent = true;
 
             const v = saneDonationValue(50000);
-            const txId = 'DONASI_' + Date.now();
+            const txId = 'WA_LEAD_' + Date.now();
+            const leadEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                event: 'generate_lead',
+                event_id: leadEventId,
+                transaction_id: txId,
+                currency: 'IDR',
+                value: v,
+                lead_type: 'WhatsApp Confirmation',
+                program: currentProgram,
+                gclid: _attrContext.gclid || '',
+                wbraid: _attrContext.wbraid || '',
+                gbraid: _attrContext.gbraid || ''
+            });
             if (window.gtag) {
                 gtag('event', 'generate_lead', {
                     currency: 'IDR',
                     value: v,
                     lead_type: 'WhatsApp Confirmation',
                     program: currentProgram
-                });
-                gtag('event', 'purchase', {
-                    transaction_id: txId,
-                    currency: 'IDR',
-                    value: v,
-                    items: [{ item_name: currentProgram }]
-                });
-                // Google Ads Conversion Tracking (Pembelian: AW-18577455461/wSuSCKqsu7kdEOXytZpF)
-                gtag('event', 'conversion', {
-                    'send_to': 'AW-18577455461/wSuSCKqsu7kdEOXytZpF',
-                    'value': v,
-                    'currency': 'IDR',
-                    'transaction_id': txId
                 });
                 gtag('event', 'konfirmasi_donasi_wa', {
                     program: currentProgram,
@@ -1785,11 +1822,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }
             if (window.fbq) {
                 fbq('track', 'Lead', {
-                    content_name: 'Lead WA - ' + currentProgram
-                });
+                    content_name: 'Lead WA - ' + currentProgram,
+                    content_category: 'ZISWAF & Kemanusiaan',
+                    currency: 'IDR',
+                    value: v
+                }, { eventID: leadEventId });
                 fbq('track', 'Contact', {
-                    content_name: 'Kontak WhatsApp Amil'
-                });
+                    content_name: 'Kontak WhatsApp Amil',
+                    content_category: 'ZISWAF & Kemanusiaan',
+                    currency: 'IDR',
+                    value: v
+                }, { eventID: 'contact_' + leadEventId });
             }
         }
     </script>
